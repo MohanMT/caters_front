@@ -1,7 +1,7 @@
 "use client";
 
-import axios from "axios";
-import { useEffect, useState, useMemo } from "react";
+import { useMemo, useState } from "react";
+import catererData from "./db.js";
 
 interface Caterer {
   _id: string;
@@ -100,19 +100,11 @@ function CatererCard({ caterer, index }: { caterer: Caterer; index: number }) {
 }
 
 export default function CaterersPage() {
-  const [caterers, setCaterers] = useState<Caterer[]>([]);
+  const caterers: Caterer[] = catererData;
   const [search, setSearch] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8000/api/caterers/")
-      .then((res) => setCaterers(res.data))
-      .catch(() => setError("Failed to load caterers. Please try again."))
-      .finally(() => setLoading(false));
-  }, []);
+  const loading = false;
+  const error = "";
 
   const filtered = useMemo(
     () =>
